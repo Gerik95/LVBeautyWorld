@@ -1949,15 +1949,77 @@ html[data-theme="dark"] .sp-photos::before {
   overflow-wrap: break-word;
 }
 
-.sp-story {
-  max-width: 36rem;
-  margin: 0;
+.sp-lead-title {
+  margin: 0 0 0.75rem;
+  color: var(--lv-ink);
   font-family: var(--font-cormorant), "Times New Roman", serif;
-  font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+  font-size: clamp(1.45rem, 2.3vw, 1.75rem);
   font-weight: 500;
-  letter-spacing: -0.012em;
-  line-height: 1.4;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.rich-accent {
+  color: var(--lv-ink);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Story: the salon's own text as short blocks under hairlines. */
+.sp-story-body {
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.sp-story-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.sp-story-block {
+  margin-top: 1.7rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lv-line);
+}
+
+.sp-story-block:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sp-story-text,
+.sp-story-points {
+  margin: 0;
+  color: var(--lv-muted);
+  font-size: 1rem;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+
+.sp-story-points {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.sp-story-points strong,
+.sp-story-note-title {
+  color: var(--lv-ink);
+  font-weight: 650;
+}
+
+.sp-story-note-title {
+  margin: 0 0 0.45rem;
 }
 
 .sp-prices {
@@ -2384,6 +2446,36 @@ html[data-theme="dark"] .hours-status[data-status="openingSoon"] .hours-status-l
   color: var(--lv-muted);
   font-size: 1.02rem;
   line-height: 1.55;
+}
+
+.salon-lead,
+.salon-motto {
+  max-width: 38rem;
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.salon-lead {
+  margin: 1.1rem 0 0;
+  text-wrap: balance;
+}
+
+.salon-body + .salon-body {
+  margin-top: 0.8rem;
+}
+
+.salon-motto {
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 1.5px solid var(--lv-ink);
+}
+
+.salon-motto span {
+  display: block;
 }
 
 .salon-facts {

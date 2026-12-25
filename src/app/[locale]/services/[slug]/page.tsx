@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookButton } from "@/components/BookButton";
 import { PriceRow } from "@/components/PriceRow";
+import { RichText, plainText } from "@/components/RichText";
 import { ServiceBack } from "@/components/services/ServiceBack";
 import { IconChevron } from "@/components/icons";
 import { ServicePhotos } from "@/components/services/ServicePhotos";
+import { ServiceStoryText } from "@/components/services/ServiceStoryText";
 import { t } from "@/content/messages";
 import { pricesForService } from "@/content/prices";
+import { serviceStories } from "@/content/serviceStories";
 import { getService, homeServices, services } from "@/content/services";
 import { buildMetadata } from "@/lib/metadata";
 import { formatGalleryCount } from "@/lib/serviceGallery";
@@ -29,7 +32,7 @@ export const generateMetadata = async ({
   return buildMetadata({
     locale,
     title: service.name[locale],
-    description: service.short[locale],
+    description: plainText(service.short[locale]),
     path: `/services/${service.id}`,
   });
 };
@@ -51,7 +54,10 @@ export default async function ServicePage({
 
   const bookHref = salonCheckout(serviceLeadId[service.id]);
   const name = service.name[locale];
-  /* The home gallery is the visitor's sequence: six services. PMU and styling keep
+  const story = serviceStories[service.id];
+  /* The salon wants the "guide prices" note with the hairdressers only. */
+  const isHair = service.id === "hair" || service.id === "hair-extensions";
+  /* The home gallery is the visitor's sequence: seven services. PMU and styling keep
      their pages without a place in it, so they show no count and no pager. */
   const sequence = homeServices();
   const position = sequence.indexOf(service);
@@ -100,7 +106,16 @@ export default async function ServicePage({
           <h1 className="sp-title" style={titleFit}>
             {name}
           </h1>
-          <p className="sp-lead">{service.short[locale]}</p>
+          {service.lead ? (
+            <div className="sp-lead">
+              <p className="sp-lead-title">{service.lead.title[locale]}</p>
+              <p>{service.lead.text[locale]}</p>
+            </div>
+          ) : (
+            <p className="sp-lead">
+              <RichText text={service.short[locale]} />
+            </p>
+          )}
           <div className="sp-actions">
             <BookButton locale={locale} href={bookHref} />
             <a className="discover ui-inline" href="#prices">
@@ -122,34 +137,36 @@ export default async function ServicePage({
         />
       </header>
 
-      <section className="sp-chapter" aria-labelledby="sp-offer" data-reveal="">
-        <h2 id="sp-offer" className="sp-chapter-title">
-          {copy.serviceOffer}
-        </h2>
-        <ol className="sp-offer">
-          {service.treatments.map((item, index) => (
-            <li key={item.de} className="sp-offer-item">
-              <span className="sp-offer-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="sp-offer-name">{item[locale]}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {service.treatments.length ? (
+        <section className="sp-chapter" aria-labelledby="sp-offer" data-reveal="">
+          <h2 id="sp-offer" className="sp-chapter-title">
+            {copy.serviceOffer}
+          </h2>
+          <ol className="sp-offer">
+            {service.treatments.map((item, index) => (
+              <li key={item.de} className="sp-offer-item">
+                <span className="sp-offer-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="sp-offer-name">{item[locale]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
 
       <section className="sp-chapter" aria-labelledby="sp-story" data-reveal="">
         <h2 id="sp-story" className="sp-chapter-title">
-          {copy.serviceStory}
+          {story.heading?.[locale] ?? copy.serviceStory}
         </h2>
-        <p className="sp-story">{service.body[locale]}</p>
+        <ServiceStoryText locale={locale} story={story} />
       </section>
 
       <section id="prices" className="sp-prices" aria-labelledby="sp-prices-title">
         <h2 id="sp-prices-title" className="sp-chapter-title">
           {copy.nav.prices}
         </h2>
-        <p className="sp-prices-note">{copy.priceDisclaimer}</p>
+        {isHair ? <p className="sp-prices-note">{copy.priceDisclaimer}</p> : null}
         <ul className="price-menu divide-y divide-[var(--lv-line)] overflow-x-hidden rounded-[var(--radius-md)] bg-[var(--lv-elev)]">
           {list.map((item) => (
             <PriceRow key={item.id} locale={locale} item={item} menu />

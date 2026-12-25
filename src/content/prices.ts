@@ -21,6 +21,7 @@ export const priceCategories: PriceCategory[] = [
   { id: "skin", de: "Kosmetik & Haut", uk: "Догляд за шкірою" },
   { id: "lash-ext", de: "Wimpernverlängerung", uk: "Нарощування вій" },
   { id: "nails", de: "Nägel, Hände & Füße", uk: "Манікюр і педикюр" },
+  { id: "nail-pkg", de: "Beauty-Pakete: Hände & Füße gleichzeitig", uk: "Beauty-пакети: руки й ноги одночасно" },
   { id: "hair", de: "Haar", uk: "Волосся" },
   { id: "pmu", de: "Permanent Make-up", uk: "Перманентний макіяж" },
   { id: "brows-lift", de: "Lifting, Brauen & Wimpern", uk: "Ліфтинг, брови та вії" },
@@ -42,9 +43,14 @@ const p = (
   kind: PriceKind = "fixed",
 ): PriceItem => ({ id, categoryId, de, uk, amount, kind, serviceIds });
 
-/** Confirmed Salonkee list. Never includes 0 € placeholders. */
+/**
+ * Confirmed Salonkee list, checked against the live catalog on 2026-12-25.
+ * Never includes 0 € placeholders. Treatments with several price steps show the lowest as "from".
+ * `nail-pkg`: two masters work at once, so Salonkee charges 10 % more than the single treatments.
+ */
 export const prices: PriceItem[] = [
   p("skin-consult", "skin", "Beratung", "Консультація", 30, ["skin"]),
+  p("skin-care-plan", "skin", "Individuelle Hautpflegeberatung mit 3-monatiger Begleitung", "Індивідуальна консультація з догляду і супровід 3 місяці", 119, ["skin"]),
   p("skin-hydra", "skin", "Aqua Peeling Hydrafacial", "Aqua Peeling Hydrafacial", 130, ["skin"]),
   p("skin-deep", "skin", "Manuelle Tiefenreinigung", "Ручна глибока чистка", 120, ["skin"]),
   p("skin-enzyme", "skin", "Fast Beauty mit Enzymen", "Fast Beauty з ензимами", 85, ["skin"]),
@@ -58,7 +64,6 @@ export const prices: PriceItem[] = [
   p("skin-botox-peel", "skin", "Verjüngungspeeling mit Botox-Effekt", "Пілінг з ефектом ботоксу", 120, ["skin"]),
   p("skin-lactic", "skin", "Lactic Acid Resurfacer", "Молочний пілінг", 110, ["skin"]),
   p("skin-salicylic", "skin", "Salicylic Acid Resurfacer", "Саліциловий пілінг", 110, ["skin"]),
-  p("skin-aftersun", "skin", "After Sun Skin Reset", "After Sun Skin Reset", 70, ["skin"]),
 
   p("le-classic", "lash-ext", "Classic Lashes / Wet Lashes", "Classic / Wet Lashes", 100, ["lash-extensions"]),
   p("le-refill", "lash-ext", "Auffüllen (21 Tage)", "Корекція (21 день)", 80, ["lash-extensions"]),
@@ -68,6 +73,7 @@ export const prices: PriceItem[] = [
 
   p("nail-classic", "nails", "Maniküre Classic", "Класичний манікюр", 50, ["nails"]),
   p("nail-jp", "nails", "Japanische Maniküre", "Японський манікюр", 60, ["nails"]),
+  p("nail-bonding", "nails", "Maniküre mit Gel-Bonding", "Манікюр з гель-бондингом", 60, ["nails"]),
   p("nail-polish", "nails", "Maniküre mit Lack", "Манікюр з лаком", 60, ["nails"]),
   p("nail-gel", "nails", "Maniküre mit Gel-Lack", "Манікюр з гель-лаком", 70, ["nails"]),
   p("nail-strengthen", "nails", "Naturnagelverstärkung mit Gel", "Зміцнення натуральних нігтів гелем", 80, ["nails"]),
@@ -76,7 +82,7 @@ export const prices: PriceItem[] = [
   p("pedi-classic", "nails", "Pediküre Classic", "Класичний педикюр", 60, ["nails"]),
   p("pedi-jp", "nails", "Japanische Pediküre", "Японський педикюр", 70, ["nails"]),
   p("pedi-polish", "nails", "Pediküre mit Nagellack", "Педикюр з лаком", 70, ["nails"]),
-  p("pedi-gel", "nails", "Pediküre mit Gel-Lack / Gel", "Педикюр з гель-лаком / гелем", 80, ["nails"]),
+  p("pedi-gel", "nails", "Pediküre mit Gel-Lack", "Педикюр з гель-лаком", 80, ["nails"]),
   p("nail-off-own", "nails", "Entfernung Gel-Lack / Gel (unsere Arbeit)", "Зняття гель-лаку чи гелю (якщо робили в нас)", 30, ["nails"]),
   p("nail-off-mani", "nails", "Entfernung Gel-Lack / Gel inkl. Maniküre (unsere Arbeit)", "Зняття гель-лаку чи гелю разом із манікюром (якщо робили в нас)", 65, ["nails"]),
   p("nail-off-pedi", "nails", "Entfernung Gel-Lack inkl. Pediküre", "Зняття гель-лаку з педикюром", 75, ["nails"]),
@@ -85,9 +91,18 @@ export const prices: PriceItem[] = [
   p("nail-design", "nails", "Aufwändiges Design", "Складний дизайн", 10, ["nails"]),
   p("nail-repair-late", "nails", "Reparatur (ab dem 8. Tag oder Fremdarbeit)", "Ремонт (з 8-го дня або якщо робили не в нас)", 10, ["nails"]),
 
-  p("hair-cut-w", "hair", "Damenhaarschnitt (waschen, föhnen, Styling)", "Жіноча стрижка (миття, фен, укладка)", 60, ["hair"], "from"),
-  p("hair-viart-cut", "hair", "Haarschnitt inkl. VIART-Pflege", "Стрижка з доглядом VIART", 140, ["hair"]),
+  p("pkg-gel", "nail-pkg", "Maniküre mit Gel-Lack + Pediküre mit Gel-Lack", "Манікюр з гель-лаком + педикюр з гель-лаком", 165, ["nails"]),
+  p("pkg-fill", "nail-pkg", "Auffüllen + Pediküre mit Gel-Lack / Gel", "Корекція + педикюр з гель-лаком / гелем", 187, ["nails"]),
+  p("pkg-classic", "nail-pkg", "Maniküre Classic + Pediküre Classic", "Класичний манікюр + класичний педикюр", 121, ["nails"]),
+  p("pkg-jp", "nail-pkg", "Japanische Maniküre + Japanische Pediküre", "Японський манікюр + японський педикюр", 143, ["nails"]),
+  p("pkg-strengthen", "nail-pkg", "Naturnagelverstärkung mit Gel + Pediküre mit Gel-Lack", "Зміцнення нігтів гелем + педикюр з гель-лаком", 176, ["nails"]),
+
+  p("hair-cut-w", "hair", "Damenhaarschnitt (waschen, föhnen, Styling)", "Жіноча стрижка (миття, фен, укладка)", 80, ["hair"], "from"),
+  p("hair-cut-addon", "hair", "Damenhaarschnitt als Zusatzleistung", "Жіноча стрижка як додаткова послуга", 60, ["hair"], "from"),
+  p("hair-viart-cut", "hair", "Haarschnitt inkl. VIART-Pflege", "Стрижка з доглядом VIART", 140, ["hair"], "from"),
+  p("hair-hadat-cut", "hair", "Haarschnitt inkl. HADAT-Haarrekonstruktion", "Стрижка з реконструкцією HADAT", 190, ["hair"], "from"),
   p("hair-viart", "hair", "VIART Haarrekonstruktion", "Реконструкція волосся VIART", 100, ["hair"]),
+  p("hair-hadat", "hair", "HADAT Haarrekonstruktion", "Реконструкція волосся HADAT", 140, ["hair"]),
   p("hair-color-consult", "hair", "Beratung Coloration / Teststrähne", "Консультація з фарбування / тестове пасмо", 30, ["hair"]),
   p("hair-global", "hair", "Global Color", "Повне фарбування", 150, ["hair"], "from"),
   p("hair-roots-2", "hair", "Ansatzfärbung (bis 2 cm)", "Фарбування коренів (до 2 см)", 120, ["hair"]),
@@ -96,18 +111,19 @@ export const prices: PriceItem[] = [
   p("hair-faceframe", "hair", "Face Framing", "Face Framing", 200, ["hair"]),
   p("hair-blonde", "hair", "Total Blonde (Ansatz)", "Total Blonde (корені)", 240, ["hair"], "from"),
   p("hair-gloss", "hair", "Glossing / Toner Refresh", "Глосинг / оновлення тону", 120, ["hair"], "from"),
-  p("hair-cold", "hair", "Kalte Haarrekonstruktion", "Холодна реконструкція волосся", 80, ["hair"]),
-  p("hair-peel", "hair", "Tiefenreinigung Kopfhaut-Peeling (Zusatz)", "Пілінг шкіри голови (додатково)", 30, ["hair"]),
-  p("hair-ext", "hair", "Haarverlängerungen", "Нарощування волосся", 300, ["hair"]),
-  p("hair-bond-own", "hair", "Bonding entfernen (eigene Arbeit)", "Зняття капсул (якщо робили в нас)", 80, ["hair"]),
-  p("hair-bond-foreign", "hair", "Bonding entfernen (Fremdarbeit)", "Зняття капсул (якщо робили не в нас)", 100, ["hair"]),
+  p("hair-keratin", "hair", "Keratin-Glättung (8 € pro Gramm)", "Кератинове випрямлення (8 € за грам)", 240, ["hair"], "from"),
+  p("hair-peel", "hair", "Tiefenreinigung Kopfhaut-Peeling (Zusatz)", "Пілінг шкіри голови (додатково)", 40, ["hair"]),
+  p("hair-ext", "hair", "Haarverlängerung (2,50 € pro Kapsel)", "Нарощування волосся (2,50 € за капсулу)", 300, ["hair-extensions"]),
+  p("hair-bond-own", "hair", "Bonding entfernen (eigene Arbeit)", "Зняття капсул (якщо робили в нас)", 80, ["hair-extensions"]),
+  p("hair-bond-foreign", "hair", "Bonding entfernen (Fremdarbeit)", "Зняття капсул (якщо робили не в нас)", 100, ["hair-extensions"]),
   p("hair-blow", "hair", "Waschen, föhnen, stylen", "Миття, фен, укладка", 50, ["hair"]),
   p("hair-cut-m", "hair", "Herrenhaarschnitt", "Чоловіча стрижка", 50, ["hair"]),
 
-  p("pmu-lips", "pmu", "Aquarell Lips", "Акварельні губи", 400, ["pmu"]),
-  p("pmu-brows", "pmu", "Powder Brows", "Пудрові брови", 400, ["pmu"]),
-  p("pmu-shade-liner", "pmu", "Shading Eyeliner", "Стрілка з розтушовкою", 450, ["pmu"]),
-  p("pmu-liner", "pmu", "Eyeliner", "Стрілка", 300, ["pmu"]),
+  p("pmu-lips", "pmu", "Aquarell Lips", "Акварельні губи", 300, ["pmu"]),
+  p("pmu-brows", "pmu", "Powder Brows", "Пудрові брови", 300, ["pmu"]),
+  p("pmu-shade-liner", "pmu", "Shading Eyeliner", "Стрілка з розтушовкою", 350, ["pmu"]),
+  p("pmu-liner", "pmu", "Eyeliner", "Стрілка", 250, ["pmu"]),
+  p("pmu-touchup", "pmu", "PMU-Nachbehandlung (innerhalb von 4–6 Wochen)", "Корекція перманенту (протягом 4–6 тижнів)", 100, ["pmu"]),
   p("pmu-laser", "pmu", "Laser Tattoo Pro Behandlung", "Laser Tattoo Pro", 150, ["pmu"]),
   p("pmu-remover", "pmu", "PMU Remover Pro Behandlung", "PMU Remover Pro", 200, ["pmu"]),
 
@@ -158,7 +174,7 @@ export const prices: PriceItem[] = [
   p("lm-nape", "laser-m", "Nacken", "Потилиця", 60, ["laser"]),
   p("lm-axilla", "laser-m", "Achseln", "Пахви", 60, ["laser"]),
   p("lm-belly", "laser-m", "Bauch", "Живіт", 80, ["laser"]),
-  p("lm-linea", "laser-m", "Bauchlinie", "Доріжка на животі", 40, ["laser"]),
+  p("lm-linea", "laser-m", "Bauchlinie", "Доріжка на животі", 50, ["laser"]),
   p("lm-chest", "laser-m", "Brust", "Груди", 80, ["laser"]),
   p("lm-nipple", "laser-m", "Brustwarzen", "Соски", 40, ["laser"]),
   p("lm-upperarm", "laser-m", "Oberarme (beide)", "Верх рук", 100, ["laser"]),
@@ -166,13 +182,13 @@ export const prices: PriceItem[] = [
   p("lm-back", "laser-m", "Rücken", "Спина", 100, ["laser"]),
   p("lm-shoulders", "laser-m", "Schultern (beide)", "Плечі", 70, ["laser"]),
   p("lm-coccyx", "laser-m", "Steißbein", "Куприк", 50, ["laser"]),
-  p("lm-thigh", "laser-m", "Oberschenkel (beide)", "Стегна (обидва)", 100, ["laser"]),
-  p("lm-calf", "laser-m", "Unterschenkel", "Гомілки", 90, ["laser"]),
-  p("lm-bikini", "laser-m", "Bikinizone", "Бікіні", 50, ["laser"]),
-  p("lm-intim", "laser-m", "Intim (ohne Bikinizone)", "Інтим (без бікіні)", 60, ["laser"]),
+  p("lm-thigh", "laser-m", "Oberschenkel (beide)", "Стегна (обидва)", 110, ["laser"]),
+  p("lm-calf", "laser-m", "Unterschenkel", "Гомілки", 100, ["laser"]),
+  p("lm-bikini", "laser-m", "Bikinizone", "Бікіні", 60, ["laser"]),
+  p("lm-intim", "laser-m", "Intim (ohne Bikinizone)", "Інтим (без бікіні)", 70, ["laser"]),
   p("lm-feet", "laser-m", "Füße (beide)", "Стопи (обидві)", 30, ["laser"]),
   p("lm-butt", "laser-m", "Po komplett (inkl. Falte)", "Сідниці повністю (зі складкою)", 100, ["laser"]),
-  p("lm-gluteal", "laser-m", "Po-Falte", "Сіднична складка", 50, ["laser"]),
+  p("lm-gluteal", "laser-m", "Po-Falte", "Сіднична складка", 60, ["laser"]),
   p("lm-brow", "laser-m", "Augenbrauen (dazwischen)", "Між бровами", 30, ["laser"]),
   p("lm-ear", "laser-m", "Ohr", "Вуха", 30, ["laser"]),
 
@@ -185,6 +201,7 @@ export const prices: PriceItem[] = [
   p("lpw-full", "laser-pkg-w", "Full Body (Achseln, Arme, Beine, Intim komplett)", "Full Body (пахви, руки, ноги, інтим)", 380, ["laser"]),
 
   p("lpm-legs", "laser-pkg-m", "Beine komplett", "Ноги повністю", 180, ["laser"]),
+  p("lpm-intim", "laser-pkg-m", "Intim komplett (Bikinizone & Intim)", "Інтим повністю (бікіні + інтим)", 110, ["laser"]),
   p("lpm-chest", "laser-pkg-m", "Bauch & Brust", "Живіт і груди", 140, ["laser"]),
   p("lpm-back", "laser-pkg-m", "Rücken (inkl. Nacken & Schulter)", "Спина (з потилицею і плечима)", 200, ["laser"]),
 

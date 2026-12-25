@@ -28,7 +28,6 @@ export default async function PricesPage({ params }: { params: Promise<{ locale:
     <div className="price-page pt-4">
       <header className="space-y-8">
         <h1 className="font-display text-4xl">{copy.nav.prices}</h1>
-        <p className="max-w-2xl text-sm text-[var(--lv-muted)]">{copy.priceDisclaimer}</p>
       </header>
       <div className="price-layout">
         <PriceIndex
@@ -41,6 +40,9 @@ export default async function PricesPage({ params }: { params: Promise<{ locale:
             return (
               <section key={category.id} id={category.id} className="price-section space-y-3" data-reveal="">
                 <h2 className="font-display text-2xl">{category[locale]}</h2>
+                {category.id === "hair" ? (
+                  <p className="max-w-2xl text-sm text-[var(--lv-muted)]">{copy.priceDisclaimer}</p>
+                ) : null}
                 <ul className="price-menu divide-y divide-[var(--lv-line)] overflow-x-hidden rounded-[var(--radius-md)] bg-[var(--lv-elev)]">
                   {items.map((item) => (
                     <PriceRow key={item.id} locale={locale} item={item} menu />

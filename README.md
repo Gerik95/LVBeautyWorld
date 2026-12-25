@@ -29,7 +29,7 @@ The contacts page embeds `https://maps.google.com/maps?q=…&output=embed` for t
 | Opening hours | `src/content/schedule.ts` |
 | Directions notes (stop, parking — confirmed facts only) | `src/content/directions.ts` |
 | UI copy DE/UK | `src/content/messages.ts` |
-| Services | `src/content/services.ts` |
+| Services | `src/content/services.ts`, long texts in `src/content/serviceStories.ts` |
 | Prices (single source) | `src/content/prices.ts` |
 | Team | `src/content/team.ts` |
 | Legal texts | `src/content/legal.ts` |

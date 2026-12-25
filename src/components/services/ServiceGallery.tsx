@@ -9,6 +9,7 @@ import { GALLERY_IMAGE_SIZES, formatGalleryCount, isHomeServiceId, readCssMs, re
 import { SERVICE_KEY, SERVICE_SEEN_KEY } from "@/lib/storage";
 import { pathFor, type Locale } from "@/lib/site";
 import { galleryMotion } from "@/skins";
+import { RichText } from "@/components/RichText";
 import { ServicePhoto, type WavePointer } from "./ServicePhoto";
 
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
@@ -343,7 +344,9 @@ export const ServiceGallery = ({ locale }: { locale: Locale }) => {
               >
                 <div className="svc-panel-body">
                   <div className="svc-panel-inner">
-                    <p>{service.short[locale]}</p>
+                    <p>
+                      <RichText text={service.short[locale]} />
+                    </p>
                     <Link className="svc-more" href={href}>
                       {copy.more}
                       <IconArrow />

@@ -22,7 +22,16 @@ export const SalonStory = ({ locale }: { locale: Locale }) => {
           <h2 id="salon-title" className="chapter-title">
             {copy.aboutTitle}
           </h2>
-          <p className="salon-body">{copy.aboutBody}</p>
+          <p className="salon-lead">{copy.aboutLead}</p>
+          {copy.aboutBody.map((text) => (
+            <p key={text} className="salon-body">
+              {text}
+            </p>
+          ))}
+          <p className="salon-motto">
+            <span>LV Beauty World</span>
+            {copy.aboutMotto}
+          </p>
           <dl className="salon-facts">
             {copy.aboutFacts.map((fact) => (
               <div key={fact.value} className="salon-fact">

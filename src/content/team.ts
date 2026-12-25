@@ -39,8 +39,8 @@ export const team: TeamMember[] = [
       de: "Expertin für Wimpernverlängerung",
       uk: "Майстриня з нарощування вій",
     },
-    photo: null,
-    objectPosition: "50% 20%",
+    photo: "/photos/team/diana.jpg",
+    objectPosition: "50% 15%",
     salonkeeCategory: "augenbrauen-und-make-up",
   },
   {
@@ -48,8 +48,8 @@ export const team: TeamMember[] = [
     name: "Anastasiia",
     specialty: { de: "Nageldesign", uk: "Дизайн нігтів" },
     line: { de: "Nageldesignerin", uk: "Майстриня манікюру" },
-    photo: null,
-    objectPosition: "50% 20%",
+    photo: "/photos/team/anastasiia.jpg",
+    objectPosition: "50% 15%",
     salonkeeCategory: "nagelstudio",
   },
   {
@@ -93,8 +93,8 @@ export const team: TeamMember[] = [
     name: "Tetiana",
     specialty: { de: "Nageldesign", uk: "Дизайн нігтів" },
     line: { de: "Nageldesignerin", uk: "Майстриня манікюру" },
-    photo: null,
-    objectPosition: "50% 20%",
+    photo: "/photos/team/tetiana.jpg",
+    objectPosition: "50% 15%",
     salonkeeCategory: "nagelstudio",
   },
   {
